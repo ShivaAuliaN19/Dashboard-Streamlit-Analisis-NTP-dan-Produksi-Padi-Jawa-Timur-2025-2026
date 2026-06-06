@@ -9,6 +9,7 @@ import json
 import requests
 import geopandas as gpd
 import zipfile
+import gdown
 from streamlit_folium import st_folium
 from streamlit_option_menu import option_menu
 from folium.elements import MacroElement
@@ -474,9 +475,17 @@ if menu == "Overview":
         "Kelompok 3": "#e53935",  # sedang
         "Kelompok 4": "#7b1fa2",  # rendah
     }
-    gdf = gpd.read_file(
-        "gadm_IDN/gadm41_IDN_2.shp"
-    )
+
+    if not os.path.exists("gadm_IDN/gadm41_IDN_2.shp"):
+        # download zip dari Google Drive
+        gdown.download("https://drive.google.com/file/d/1Hi3FVW1fH2J4ZuwxEhMwYmPKuL__BXKC/view?usp=sharing", "gadm41_IDN_shp.zip", quiet=False)
+        
+        # ekstrak zip
+        with zipfile.ZipFile("gadm41_IDN_shp.zip", "r") as z:
+            z.extractall("gadm_IDN")
+
+    gdf = gpd.read_file("gadm_IDN/gadm41_IDN_2.shp")
+
     jatim = gdf[
         gdf["NAME_1"] == "Jawa Timur"
     ].copy()
@@ -1502,9 +1511,15 @@ elif menu == "Klaster Produksi Padi di Jawa Timur tahun 2025":
     # LOAD SHAPEFILE
     # =====================================================
 
-    gdf = gpd.read_file(
-        "gadm_IDN/gadm41_IDN_2.shp"
-    )
+    if not os.path.exists("gadm_IDN/gadm41_IDN_2.shp"):
+        # download zip dari Google Drive
+        gdown.download("https://drive.google.com/file/d/1Hi3FVW1fH2J4ZuwxEhMwYmPKuL__BXKC/view?usp=sharing", "gadm41_IDN_shp.zip", quiet=False)
+        
+        # ekstrak zip
+        with zipfile.ZipFile("gadm41_IDN_shp.zip", "r") as z:
+            z.extractall("gadm_IDN")
+
+    gdf = gpd.read_file("gadm_IDN/gadm41_IDN_2.shp")
 
     # ambil Jawa Timur
     jatim = gdf[
