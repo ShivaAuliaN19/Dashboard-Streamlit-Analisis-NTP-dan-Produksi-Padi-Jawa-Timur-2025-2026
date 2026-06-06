@@ -1,8 +1,14 @@
 streamlit
 pandas
+matplotlib
 plotly
+folium
+requests
+geopandas
+zipfile36
+gdown
+streamlit-folium
+streamlit-option-menu
+jinja2
 numpy
 scikit-learn
-geopandas
-gdown
-matplotlib
